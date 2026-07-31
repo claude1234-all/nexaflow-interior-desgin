@@ -11,8 +11,8 @@ import { Stats } from '@/components/sections/stats'
 import { Testimonials } from '@/components/sections/testimonials'
 import { TrustedBy } from '@/components/sections/trusted-by'
 import { WhyNexaFlow } from '@/components/sections/why-nexaflow'
+import { AssistantFab } from '@/components/assistant-fab'
 import { SiteHeader } from '@/components/site-header'
-import { WhatsAppFab } from '@/components/whatsapp-fab'
 import { faqs, site } from '@/lib/site-data'
 
 const structuredData = {
@@ -73,7 +73,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <SiteFooter />
-      <WhatsAppFab />
+      <AssistantFab />
     </>
   )
 }

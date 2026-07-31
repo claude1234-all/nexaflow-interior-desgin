@@ -4,8 +4,9 @@ export const site = {
   tagline: 'Interiors composed with intent.',
   phone: '+971 4 555 0180',
   phoneHref: 'tel:+97145550180',
-  whatsapp: '+971 55 019 8842',
-  whatsappHref: 'https://wa.me/971550198842',
+  whatsapp: '+92 308 2982001',
+  whatsappHref:
+    'https://wa.me/923082982001?text=Hello%20NexaFlow%20Interior%20Designs%2C%20I%20would%20like%20to%20book%20a%20consultation.',
   email: 'studio@nexaflow.design',
   emailHref: 'mailto:studio@nexaflow.design',
   address: 'Studio 1104, Boulevard Plaza Tower 2, Downtown Dubai, UAE',
@@ -25,6 +26,7 @@ export const navLinks = [
   { label: 'Process', href: '#process' },
   { label: 'Studio', href: '#why-nexaflow' },
   { label: 'Gallery', href: '#gallery' },
+  { label: 'Admin', href: '/admin' },
   { label: 'Contact', href: '#contact' },
 ] as const
 

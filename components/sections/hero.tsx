@@ -9,7 +9,6 @@ import {
   useTransform,
 } from 'framer-motion'
 import { ArrowRight, MoveDown, Ruler, Sparkles, Star } from 'lucide-react'
-import Image from 'next/image'
 import { useEffect } from 'react'
 import { Counter } from '@/components/counter'
 import { TextReveal } from '@/components/motion-primitives'
@@ -47,7 +46,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-32 pb-20"
+      className="relative isolate flex min-h-svh items-center overflow-hidden pt-32 pb-20"
     >
       {/* Parallax + mouse-tracked backdrop */}
       <motion.div
@@ -55,14 +54,17 @@ export function Hero() {
         style={reduced ? undefined : { x: imageX, y: imageY, scale: scrollScale }}
         className="absolute inset-[-6%] -z-20"
       >
-        <Image
-          src="/images/hero-living-room.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          className="h-full w-full object-cover"
+        >
+          <source src="/videos/hero-desktop.mp4" media="(min-width: 768px)" />
+          <source src="/videos/hero-mobile.mp4" media="(max-width: 767px)" />
+        </video>
       </motion.div>
 
       {/* Animated gradient overlays */}
@@ -181,14 +183,14 @@ export function Hero() {
           {/* Floating glass cards */}
           <motion.div
             style={reduced ? undefined : { x: cardX, y: cardY }}
-            className="relative hidden h-[520px] lg:block"
+            className="relative hidden h-130 lg:block"
             aria-hidden={false}
           >
             <motion.div
               initial={{ opacity: 0, y: 40, filter: 'blur(14px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 1.1, delay: 0.5, ease: EASE }}
-              className="glass animate-[float-slow_9s_ease-in-out_infinite] absolute top-4 right-0 w-[300px] rounded-3xl p-6"
+              className="glass animate-float-slow absolute top-4 right-0 w-75 rounded-3xl p-6"
             >
               <div className="flex items-center gap-3">
                 <div className="flex size-11 items-center justify-center rounded-full bg-primary/15">
@@ -212,7 +214,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 40, filter: 'blur(14px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 1.1, delay: 0.72, ease: EASE }}
-              className="glass animate-[float-slow_11s_ease-in-out_infinite] absolute bottom-6 left-2 w-[280px] rounded-3xl p-6"
+              className="glass animate-float-slow absolute bottom-6 left-2 w-70 rounded-3xl p-6"
             >
               <div className="flex items-center gap-1.5" aria-hidden>
                 {Array.from({ length: 5 }).map((_, index) => (
